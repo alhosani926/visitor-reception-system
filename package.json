@@ -1,0 +1,19 @@
+{
+  "name": "visitor-reception-access-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Pages + D1 Visitor Reception and Access Management System",
+  "scripts": {
+    "dev": "wrangler pages dev public --compatibility-date=2026-06-01",
+    "deploy": "wrangler pages deploy public --project-name=visitor-reception-system",
+    "d1:create": "wrangler d1 create visitor-reception-db",
+    "d1:schema:local": "wrangler d1 execute visitor-reception-db --local --file=./migrations/0001_schema.sql",
+    "d1:schema:remote": "wrangler d1 execute visitor-reception-db --remote --file=./migrations/0001_schema.sql",
+    "d1:seed:local": "wrangler d1 execute visitor-reception-db --local --file=./migrations/0002_seed_demo.sql",
+    "d1:seed:remote": "wrangler d1 execute visitor-reception-db --remote --file=./migrations/0002_seed_demo.sql"
+  },
+  "devDependencies": {
+    "wrangler": "latest"
+  }
+}

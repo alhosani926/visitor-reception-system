@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visitor Registration</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <img class="logo" src="/assets/logo.png" alt="Department of Government Enablement">
+      </div>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="ar">العربية</button>
+        </div>
+        <a class="btn btn-muted" href="/reception/login" data-i18n="login">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell public-shell">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <span class="kicker" data-i18n="systemName">Visitor Reception & Access Management System</span>
+          <h1 data-i18n="guestRegistration">Visitor Registration</h1>
+          <p data-i18n="guestIntro">Please enter your details. Your request will wait for reception confirmation.</p>
+        </div>
+      </div>
+
+      <div id="form-alert" aria-live="polite"></div>
+
+      <form id="guest-form" class="form-grid" autocomplete="on">
+        <label class="field full">
+          <span data-i18n="screen">Reception screen</span>
+          <select id="reception-screen" name="reception_screen_code"></select>
+        </label>
+
+        <div class="field full">
+          <label for="mobile-number" data-i18n="phone">Phone</label>
+          <div class="phone-row">
+            <select id="country-code" name="country_code" aria-label="Country code" required></select>
+            <input id="mobile-number" name="mobile_number" inputmode="tel" autocomplete="tel-national" required data-i18n-placeholder="mobileNumber" placeholder="Mobile number">
+          </div>
+          <span class="hint" data-i18n="phoneHint">Enter the number after the country code only. Example: 501234567</span>
+        </div>
+
+        <label class="field">
+          <span data-i18n="fullName">Full name</span>
+          <input name="full_name" autocomplete="name" required>
+        </label>
+
+        <label class="field">
+          <span data-i18n="companyName">Company name</span>
+          <input name="company" autocomplete="organization">
+        </label>
+
+        <label class="field">
+          <span data-i18n="documentType">Document type</span>
+          <select name="document_type" required>
+            <option value="emirates_id" data-i18n="emiratesId">Emirates ID</option>
+            <option value="passport" data-i18n="passport">Passport</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="documentNumber">Document number</span>
+          <input name="document_number" required autocomplete="off" placeholder="784-xxxx-xxxxxxx-x / A12345678">
+        </label>
+
+        <label class="field">
+          <span data-i18n="personBeingVisited">Person being visited</span>
+          <input name="person_being_visited" list="hosts-list" required>
+          <datalist id="hosts-list"></datalist>
+        </label>
+
+        <label class="field">
+          <span data-i18n="purpose">Purpose of visit</span>
+          <input name="purpose" required>
+        </label>
+
+        <label class="field full">
+          <span data-i18n="optionalNotes">Optional notes</span>
+          <textarea name="notes"></textarea>
+        </label>
+
+        <div class="action-row full">
+          <button class="btn btn-primary" type="submit" data-i18n="submitRegistration">Submit registration</button>
+        </div>
+      </form>
+    </section>
+    <p class="footer-note" data-i18n="thankYouWait">Thank you. Please wait for reception confirmation.</p>
+  </main>
+  <script type="module" src="/assets/js/register.js"></script>
+</body>
+</html>

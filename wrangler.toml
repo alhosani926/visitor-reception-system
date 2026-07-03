@@ -1,0 +1,16 @@
+name = "visitor-reception-system"
+compatibility_date = "2026-06-01"
+pages_build_output_dir = "public"
+
+[vars]
+SESSION_TTL_HOURS = "12"
+SESSION_COOKIE_NAME = "vras_session"
+PUBLIC_REGISTRATION_ENABLED = "true"
+
+# Set SETUP_KEY as a Pages secret, not a plain text variable:
+# npx wrangler pages secret put SETUP_KEY --project-name=visitor-reception-system
+
+[[d1_databases]]
+binding = "DB"
+database_name = "visitor-reception-db"
+database_id = "00000000-00000006-0000509c-06930d94c16c4a368bd8a55b0031e948"

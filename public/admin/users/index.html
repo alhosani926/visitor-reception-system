@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Management</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="admin-users">
+  <header class="app-header"><div class="header-inner"><div class="logo-block"><img class="logo logo-small" src="/assets/logo.png" alt="Department of Government Enablement"><div class="header-title"><h1 data-i18n="users">Users</h1><p data-user-label></p></div></div><div class="header-actions"><div class="lang-switch"><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div><button class="btn btn-muted" type="button" data-logout="/admin/login" data-i18n="logout">Logout</button></div></div></header>
+  <main class="page-shell">
+    <nav class="nav-tabs" data-nav><a href="/admin/dashboard" data-i18n="dashboard">Dashboard</a><a href="/admin/users" data-i18n="users">Users</a><a href="/admin/reports" data-i18n="reports">Reports</a><a href="/admin/settings" data-i18n="settings">Settings</a></nav>
+    <div id="users-alert"></div>
+    <section class="panel">
+      <div class="panel-header"><div><h2 data-i18n="createUser">Create user</h2><p data-i18n="passwordPolicy">Minimum 10 characters, with letters and numbers.</p></div></div>
+      <form id="create-user-form" class="form-grid">
+        <label class="field"><span data-i18n="name">Name</span><input name="name" required></label>
+        <label class="field"><span data-i18n="username">Username</span><input name="username" required></label>
+        <label class="field"><span data-i18n="role">Role</span><select name="role" required><option value="receptionist" data-i18n="receptionist">Receptionist</option><option value="security" data-i18n="security">Security</option></select></label>
+        <label class="field"><span data-i18n="password">Password</span><input name="password" type="password" required></label>
+        <div class="action-row full"><button class="btn btn-primary" type="submit" data-i18n="createUser">Create user</button></div>
+      </form>
+    </section>
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="users">Users</h2><p>User accounts and role access.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th data-i18n="name">Name</th><th data-i18n="role">Role</th><th data-i18n="status">Status</th><th data-i18n="createdAt">Created</th><th>Last login</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="users-body"></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

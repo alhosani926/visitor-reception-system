@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reception Login</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="login" data-role-hint="receptionist">
+  <main class="login-layout">
+    <section class="card login-card">
+      <img class="login-logo" src="/assets/logo.png" alt="Department of Government Enablement">
+      <div class="lang-switch" aria-label="Language">
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="ar">العربية</button>
+      </div>
+      <div class="divider"></div>
+      <span class="kicker" data-i18n="systemName">Visitor Reception & Access Management System</span>
+      <h1 data-i18n="receptionLogin">Reception Login</h1>
+      <div id="login-alert" aria-live="polite"></div>
+      <form id="login-form" class="grid">
+        <label class="field"><span data-i18n="username">Username</span><input name="username" autocomplete="username" required></label>
+        <label class="field"><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit" data-i18n="login">Login</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/login.js"></script>
+</body>
+</html>

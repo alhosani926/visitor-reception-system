@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="admin-dashboard">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo-block"><img class="logo logo-small" src="/assets/logo.png" alt="Department of Government Enablement"><div class="header-title"><h1 data-i18n="adminDashboard">Admin Dashboard</h1><p data-user-label></p></div></div>
+      <div class="header-actions"><div class="lang-switch"><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div><button class="btn btn-muted" type="button" data-logout="/admin/login" data-i18n="logout">Logout</button></div>
+    </div>
+  </header>
+  <main class="page-shell">
+    <nav class="nav-tabs" data-nav>
+      <a href="/admin/dashboard" data-i18n="dashboard">Dashboard</a>
+      <a href="/admin/users" data-i18n="users">Users</a>
+      <a href="/admin/reports" data-i18n="reports">Reports</a>
+      <a href="/admin/settings" data-i18n="settings">Settings</a>
+    </nav>
+    <section class="hero"><h2 data-i18n="adminDashboard">Admin Dashboard</h2><p data-i18n="systemSubtitle">Guest registration, reception approval, and access card management</p></section>
+    <section id="stats-grid" class="grid grid-4"></section>
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="recentVisits">Recent visits</h2><p data-i18n="visitHistory">Visit history</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th data-i18n="status">Status</th><th data-i18n="visitor">Visitor</th><th data-i18n="document">Document</th><th data-i18n="company">Company</th><th data-i18n="host">Host</th><th data-i18n="card">Card</th><th data-i18n="screenCode">Screen</th><th data-i18n="submittedAt">Submitted at</th></tr></thead><tbody id="recent-visits-body"></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

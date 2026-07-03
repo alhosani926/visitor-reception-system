@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="admin-reports">
+  <header class="app-header"><div class="header-inner"><div class="logo-block"><img class="logo logo-small" src="/assets/logo.png" alt="Department of Government Enablement"><div class="header-title"><h1 data-i18n="reports">Reports</h1><p data-user-label></p></div></div><div class="header-actions"><div class="lang-switch"><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div><button class="btn btn-muted" type="button" data-logout="/admin/login" data-i18n="logout">Logout</button></div></div></header>
+  <main class="page-shell">
+    <nav class="nav-tabs" data-nav><a href="/admin/dashboard" data-i18n="dashboard">Dashboard</a><a href="/admin/users" data-i18n="users">Users</a><a href="/admin/reports" data-i18n="reports">Reports</a><a href="/admin/settings" data-i18n="settings">Settings</a></nav>
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="reports">Reports</h2><p data-i18n="exportCsv">Export CSV</p></div></div>
+      <form id="reports-filter-form" class="table-tools">
+        <label class="field"><span data-i18n="search">Search</span><input name="search" data-i18n-placeholder="searchPlaceholder" placeholder="Name, phone, document, card, or host"></label>
+        <label class="field"><span data-i18n="status">Status</span><select name="status"><option value="all" data-i18n="allStatuses">All statuses</option><option value="pending" data-i18n="pending">Pending</option><option value="inside" data-i18n="inside">Inside</option><option value="checked_out" data-i18n="checked_out">Checked out</option><option value="rejected" data-i18n="rejected">Rejected</option></select></label>
+        <label class="field"><span data-i18n="fromDate">From</span><input name="from" type="date"></label>
+        <label class="field"><span data-i18n="toDate">To</span><input name="to" type="date"></label>
+        <button class="btn btn-primary" type="submit" data-i18n="filter">Filter</button>
+        <button id="export-reports" class="btn btn-secondary" type="button" data-i18n="exportCsv">Export CSV</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th data-i18n="status">Status</th><th data-i18n="visitor">Visitor</th><th data-i18n="document">Document</th><th data-i18n="company">Company</th><th data-i18n="host">Host</th><th data-i18n="card">Card</th><th data-i18n="screenCode">Screen</th><th data-i18n="submittedAt">Submitted at</th></tr></thead><tbody id="reports-body"></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

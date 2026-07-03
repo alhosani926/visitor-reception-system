@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Current Visitors</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="reception-current">
+  <header class="app-header"><div class="header-inner"><div class="logo-block"><img class="logo logo-small" src="/assets/logo.png" alt="Department of Government Enablement"><div class="header-title"><h1 data-i18n="currentVisitors">Current visitors inside</h1><p data-user-label></p></div></div><div class="header-actions"><div class="lang-switch"><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div><button class="btn btn-muted" type="button" data-logout="/reception/login" data-i18n="logout">Logout</button></div></div></header>
+  <main class="page-shell">
+    <nav class="nav-tabs" data-nav><a href="/reception/dashboard" data-i18n="dashboard">Dashboard</a><a href="/reception/pending" data-i18n="pendingVisitors">Pending visitors</a><a href="/reception/current-visitors" data-i18n="currentVisitors">Current visitors inside</a></nav>
+    <div id="reception-alert"></div>
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="currentVisitors">Current visitors inside</h2><p>Search current and historical visitor records.</p></div></div>
+      <form id="visits-filter-form" class="table-tools">
+        <label class="field"><span data-i18n="search">Search</span><input name="search" data-i18n-placeholder="searchPlaceholder" placeholder="Name, phone, document, card, or host"></label>
+        <label class="field"><span data-i18n="status">Status</span><select name="status"><option value="inside" data-i18n="inside">Inside</option><option value="pending" data-i18n="pending">Pending</option><option value="checked_out" data-i18n="checked_out">Checked out</option><option value="rejected" data-i18n="rejected">Rejected</option><option value="all" data-i18n="allStatuses">All statuses</option></select></label>
+        <button class="btn btn-primary" type="submit" data-i18n="search">Search</button>
+        <button id="refresh-list" class="btn btn-muted" type="button" data-i18n="refresh">Refresh</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th data-i18n="status">Status</th><th data-i18n="visitor">Visitor</th><th data-i18n="document">Document</th><th data-i18n="company">Company</th><th data-i18n="host">Host</th><th data-i18n="card">Card</th><th data-i18n="screenCode">Screen</th><th data-i18n="submittedAt">Submitted at</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="visits-body"></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/reception.js"></script>
+</body>
+</html>

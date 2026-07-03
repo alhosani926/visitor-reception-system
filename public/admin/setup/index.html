@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Admin Setup</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="setup">
+  <main class="login-layout">
+    <section class="card login-card">
+      <img class="login-logo" src="/assets/logo.png" alt="Department of Government Enablement">
+      <div class="lang-switch" aria-label="Language">
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="ar">العربية</button>
+      </div>
+      <div class="divider"></div>
+      <span class="kicker" data-i18n="systemName">Visitor Reception & Access Management System</span>
+      <h1 data-i18n="firstAdminSetup">First Admin Setup</h1>
+      <p data-i18n="setupHint">Create the first administrator account. If a setup key is configured, enter it below.</p>
+      <div id="setup-alert" aria-live="polite"></div>
+      <form id="setup-form" class="grid">
+        <label class="field"><span data-i18n="name">Name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span data-i18n="username">Username</span><input name="username" autocomplete="username" required></label>
+        <label class="field"><span data-i18n="password">Password</span><input name="password" type="password" autocomplete="new-password" required><span class="hint" data-i18n="passwordPolicy">Minimum 10 characters, with letters and numbers.</span></label>
+        <label class="field hidden" data-setup-key-field><span data-i18n="setupKey">Setup key</span><input name="setup_key" autocomplete="off"></label>
+        <button class="btn btn-primary" type="submit" data-i18n="createAdmin">Create admin</button>
+      </form>
+      <p class="footer-note"><a href="/admin/login" data-i18n="adminLogin">Admin Login</a></p>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/login.js"></script>
+</body>
+</html>

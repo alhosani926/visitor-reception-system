@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="admin-settings">
+  <header class="app-header"><div class="header-inner"><div class="logo-block"><img class="logo logo-small" src="/assets/logo.png" alt="Department of Government Enablement"><div class="header-title"><h1 data-i18n="settings">Settings</h1><p data-user-label></p></div></div><div class="header-actions"><div class="lang-switch"><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div><button class="btn btn-muted" type="button" data-logout="/admin/login" data-i18n="logout">Logout</button></div></div></header>
+  <main class="page-shell">
+    <nav class="nav-tabs" data-nav><a href="/admin/dashboard" data-i18n="dashboard">Dashboard</a><a href="/admin/users" data-i18n="users">Users</a><a href="/admin/reports" data-i18n="reports">Reports</a><a href="/admin/settings" data-i18n="settings">Settings</a></nav>
+    <div id="settings-alert"></div>
+
+    <section class="panel">
+      <div class="panel-header"><div><h2 data-i18n="addAccessCard">Add access card</h2><p data-i18n="accessCards">Access cards</p></div></div>
+      <form id="add-card-form" class="form-grid">
+        <label class="field"><span data-i18n="accessCardNumber">Access card number</span><input name="card_number" required placeholder="A001"></label>
+        <label class="field"><span data-i18n="label">Label</span><input name="label"></label>
+        <label class="field"><span data-i18n="status">Status</span><select name="status"><option value="available" data-i18n="available">Available</option><option value="inactive" data-i18n="inactive">Inactive</option></select></label>
+        <label class="field"><span data-i18n="notes">Notes</span><input name="notes"></label>
+        <div class="action-row full"><button class="btn btn-primary" type="submit" data-i18n="addAccessCard">Add access card</button></div>
+      </form>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="accessCards">Access cards</h2><p>Prevents assigning the same active card to two visitors.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="accessCardNumber">Access card number</th><th data-i18n="label">Label</th><th data-i18n="status">Status</th><th>Active visitor</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="cards-body"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><div><h2 data-i18n="addScreen">Add screen</h2><p data-i18n="receptionScreens">Reception screens</p></div></div>
+      <form id="add-screen-form" class="form-grid">
+        <label class="field"><span data-i18n="code">Code</span><input name="code" required placeholder="R1S1"></label>
+        <label class="field"><span data-i18n="englishName">English name</span><input name="name_en" required placeholder="Reception 1 - Screen 1"></label>
+        <label class="field"><span data-i18n="arabicName">Arabic name</span><input name="name_ar" required placeholder="الاستقبال 1 - الشاشة 1"></label>
+        <label class="field"><span data-i18n="receptionArea">Reception area</span><input name="reception_area" placeholder="Reception 1"></label>
+        <label class="field"><span data-i18n="screenNumber">Screen number</span><input name="screen_number" type="number" min="1"></label>
+        <div class="action-row full"><button class="btn btn-primary" type="submit" data-i18n="addScreen">Add screen</button></div>
+      </form>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="receptionScreens">Reception screens</h2><p>Use /register?screen=R1S1 on each device.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="code">Code</th><th data-i18n="name">Name</th><th data-i18n="receptionArea">Reception area</th><th data-i18n="status">Status</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="screens-body"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><div><h2 data-i18n="addHost">Add host</h2><p data-i18n="hosts">Hosts / Employees</p></div></div>
+      <form id="add-host-form" class="form-grid">
+        <label class="field"><span data-i18n="name">Name</span><input name="name" required></label>
+        <label class="field"><span data-i18n="department">Department</span><input name="department"></label>
+        <label class="field"><span data-i18n="email">Email</span><input name="email" type="email"></label>
+        <label class="field"><span data-i18n="phone">Phone</span><input name="phone"></label>
+        <div class="action-row full"><button class="btn btn-primary" type="submit" data-i18n="addHost">Add host</button></div>
+      </form>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="hosts">Hosts / Employees</h2><p>Displayed as suggestions on the guest registration page.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="name">Name</th><th data-i18n="department">Department</th><th data-i18n="email">Email</th><th data-i18n="status">Status</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="hosts-body"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><div><h2 data-i18n="settings">Settings</h2><p>Use this for simple key/value configuration.</p></div></div>
+      <form id="setting-form" class="form-grid">
+        <label class="field"><span>Key</span><input name="key" required placeholder="qr_feature_enabled"></label>
+        <label class="field"><span>Value</span><input name="value" required placeholder="false"></label>
+        <label class="field full"><span>Description</span><input name="description"></label>
+        <div class="action-row full"><button class="btn btn-primary" type="submit" data-i18n="save">Save</button></div>
+      </form>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="settings">Settings</h2><p>Current settings.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Key</th><th>Value</th><th>Description</th><th data-i18n="updatedAt">Updated</th></tr></thead><tbody id="settings-body"></tbody></table></div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="auditLogs">Audit logs</h2><p>Recent security and data-change events.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="dateTime">Date / Time</th><th>User</th><th>Action</th><th>Entity</th></tr></thead><tbody id="audit-body"></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

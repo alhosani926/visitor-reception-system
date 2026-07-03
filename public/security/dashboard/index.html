@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Dashboard</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body data-page="security-dashboard">
+  <header class="app-header"><div class="header-inner"><div class="logo-block"><img class="logo logo-small" src="/assets/logo.png" alt="Department of Government Enablement"><div class="header-title"><h1 data-i18n="securityDashboard">Security Dashboard</h1><p data-user-label></p></div></div><div class="header-actions"><div class="lang-switch"><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div><button class="btn btn-muted" type="button" data-logout="/security/login" data-i18n="logout">Logout</button></div></div></header>
+  <main class="page-shell">
+    <div id="security-alert"></div>
+    <section class="table-card">
+      <div class="table-header"><div><h2 data-i18n="currentVisitors">Current visitors inside</h2><p data-i18n="qrComingSoon">QR verification will be connected in a future phase.</p></div><button id="refresh-security" class="btn btn-muted" type="button" data-i18n="refresh">Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th data-i18n="status">Status</th><th data-i18n="visitor">Visitor</th><th data-i18n="document">Document</th><th data-i18n="company">Company</th><th data-i18n="host">Host</th><th data-i18n="card">Card</th><th data-i18n="screenCode">Screen</th><th data-i18n="checkInTime">Check-in time</th></tr></thead><tbody id="security-current-body"></tbody></table></div>
+    </section>
+  </main>
+  <script type="module" src="/assets/js/security.js"></script>
+</body>
+</html>
