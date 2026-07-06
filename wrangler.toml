@@ -13,4 +13,4 @@ PUBLIC_REGISTRATION_ENABLED = "true"
 [[d1_databases]]
 binding = "DB"
 database_name = "visitor-reception-db"
-database_id = "00000000-00000006-0000509c-06930d94c16c4a368bd8a55b0031e948"
+database_id = "00000007-00000000-000050a0-a6211181918186f6b0f17aadea407d5f"
